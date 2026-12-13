@@ -98,15 +98,13 @@ function App() {
         <a className="nav-item" href="#inventory"><Icon name="box" /> Inventory <span className="nav-count">{products.length}</span></a>
         <a className="nav-item" href="#hash-table"><Icon name="code" /> Data structures</a>
         <div className="sidebar-bottom">
-          <div className="course-badge">MCAL11 · ADVANCED DATA STRUCTURES</div>
           <div className="sidebar-status"><span className={`status-dot ${error ? 'offline' : ''}`} />{error ? 'API disconnected' : 'System operational'}</div>
-          <div className="sidebar-caption">Inventory Management System<br />Core Java · React + Vite</div>
         </div>
       </aside>
 
       <main className="main-content" id="overview">
         <header className="topbar">
-          <div className="breadcrumb">Workspace <span>/</span> <strong>Inventory overview</strong></div>
+          <div className="breadcrumb"><strong>Inventory overview</strong></div>
           <div className="topbar-right">
             <span className="live-indicator"><i /> Live system</span>
             <button className={`icon-button ${refreshing ? 'spinning' : ''}`} type="button" onClick={() => loadState(true)} aria-label="Refresh inventory"><Icon name="refresh" /></button>
@@ -213,7 +211,7 @@ function App() {
           <div className="bucket-legend"><span><i className="legend-dot filled" /> Occupied bucket</span><span><i className="legend-dot collision" /> Collision / linearly probed</span><span>Open addressing · Linear probing · Load factor threshold 0.75</span></div>
         </section>
 
-        <footer className="page-footer"><span>STOCKROOM <b>·</b> MCAL11 ADVANCED DATA STRUCTURES</span><span>Built with custom hash table, singly linked list &amp; binary heaps</span></footer>
+        <footer className="page-footer"><span>STOCKROOM</span><span>Built with custom hash table, singly linked list &amp; binary heaps</span></footer>
       </main>
     </div>
   )
