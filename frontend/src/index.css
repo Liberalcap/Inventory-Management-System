@@ -78,8 +78,6 @@ h1, h2, p { margin: 0; }
 .kpi-icon { width: 34px; height: 34px; }
 .best-icon { color: #3aab78; background: #e9f8f0; }
 .worst-icon { color: #e2a53c; background: #fff7e7; }
-.heap-pill { padding: 5px 7px; color: #43735e; background: #eff8f3; border-radius: 4px; font-size: 8px; font-weight: 700; letter-spacing: .65px; }
-.worst-card .heap-pill { color: #a57c35; background: #fff8eb; }
 .kpi-caption { margin-top: 12px; color: #8b97a8; font-size: 11px; }
 .kpi-product { min-height: 45px; margin-top: 8px; }
 .product-label { display: flex; align-items: center; gap: 9px; min-width: 0; }

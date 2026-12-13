@@ -96,7 +96,6 @@ function App() {
         <div className="sidebar-label">WORKSPACE</div>
         <a className="nav-item active" href="#overview"><Icon name="layers" /> Overview</a>
         <a className="nav-item" href="#inventory"><Icon name="box" /> Inventory <span className="nav-count">{products.length}</span></a>
-        <a className="nav-item" href="#hash-table"><Icon name="code" /> Data structures</a>
         <div className="sidebar-bottom">
           <div className="sidebar-status"><span className={`status-dot ${error ? 'offline' : ''}`} />{error ? 'API disconnected' : 'System operational'}</div>
         </div>
@@ -132,13 +131,13 @@ function App() {
 
         <section className="kpi-grid" aria-label="Sales leaders">
           <article className="kpi-card best-card">
-            <div className="kpi-top"><span className="kpi-icon best-icon"><Icon name="trend" /></span><span className="heap-pill">MAX-HEAP ROOT</span></div>
+            <div className="kpi-top"><span className="kpi-icon best-icon"><Icon name="trend" /></span></div>
             <div className="kpi-caption">Best-selling product</div>
             <div className="kpi-product"><ProductLabel product={inventory?.bestSelling} /></div>
             <div className="kpi-footer"><span>{inventory?.bestSelling?.unitsSold ?? '—'}</span> units sold <span className="footer-note"><Icon name="arrow" size={15} /> Highest volume</span></div>
           </article>
           <article className="kpi-card worst-card">
-            <div className="kpi-top"><span className="kpi-icon worst-icon"><Icon name="layers" /></span><span className="heap-pill">MIN-HEAP ROOT</span></div>
+            <div className="kpi-top"><span className="kpi-icon worst-icon"><Icon name="layers" /></span></div>
             <div className="kpi-caption">Lowest-selling product</div>
             <div className="kpi-product"><ProductLabel product={inventory?.worstSelling} /></div>
             <div className="kpi-footer"><span>{inventory?.worstSelling?.unitsSold ?? '—'}</span> units sold <span className="footer-note"><Icon name="layers" size={15} /> Lowest volume</span></div>
