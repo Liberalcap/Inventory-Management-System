@@ -96,17 +96,14 @@ function App() {
         <div className="sidebar-label">WORKSPACE</div>
         <a className="nav-item active" href="#overview"><Icon name="layers" /> Overview</a>
         <a className="nav-item" href="#inventory"><Icon name="box" /> Inventory <span className="nav-count">{products.length}</span></a>
-        <a className="nav-item" href="#hash-table"><Icon name="code" /> Data structures</a>
         <div className="sidebar-bottom">
-          <div className="course-badge">MCAL11 · ADVANCED DATA STRUCTURES</div>
           <div className="sidebar-status"><span className={`status-dot ${error ? 'offline' : ''}`} />{error ? 'API disconnected' : 'System operational'}</div>
-          <div className="sidebar-caption">Inventory Management System<br />Core Java · React + Vite</div>
         </div>
       </aside>
 
       <main className="main-content" id="overview">
         <header className="topbar">
-          <div className="breadcrumb">Workspace <span>/</span> <strong>Inventory overview</strong></div>
+          <div className="breadcrumb"><strong>Inventory overview</strong></div>
           <div className="topbar-right">
             <span className="live-indicator"><i /> Live system</span>
             <button className={`icon-button ${refreshing ? 'spinning' : ''}`} type="button" onClick={() => loadState(true)} aria-label="Refresh inventory"><Icon name="refresh" /></button>
@@ -128,19 +125,19 @@ function App() {
 
         <section className="log-banner" aria-live="polite">
           <div className="log-icon"><Icon name="code" size={19} /></div>
-          <div className="log-content"><div className="log-heading"><span>DS EXECUTION LOG</span><span className="log-live"><i /> LIVE</span></div><p>{inventory?.log || (loading ? 'Connecting to the inventory service…' : 'Waiting for an operation.')}</p></div>
+          <div className="log-content"><div className="log-heading"><span>ACTIVITY LOG</span><span className="log-live"><i /> LIVE</span></div><p>{inventory?.log || (loading ? 'Connecting to the inventory service…' : 'Waiting for an operation.')}</p></div>
           <span className="log-chip">LATEST OPERATION</span>
         </section>
 
         <section className="kpi-grid" aria-label="Sales leaders">
           <article className="kpi-card best-card">
-            <div className="kpi-top"><span className="kpi-icon best-icon"><Icon name="trend" /></span><span className="heap-pill">MAX-HEAP ROOT</span></div>
+            <div className="kpi-top"><span className="kpi-icon best-icon"><Icon name="trend" /></span></div>
             <div className="kpi-caption">Best-selling product</div>
             <div className="kpi-product"><ProductLabel product={inventory?.bestSelling} /></div>
             <div className="kpi-footer"><span>{inventory?.bestSelling?.unitsSold ?? '—'}</span> units sold <span className="footer-note"><Icon name="arrow" size={15} /> Highest volume</span></div>
           </article>
           <article className="kpi-card worst-card">
-            <div className="kpi-top"><span className="kpi-icon worst-icon"><Icon name="layers" /></span><span className="heap-pill">MIN-HEAP ROOT</span></div>
+            <div className="kpi-top"><span className="kpi-icon worst-icon"><Icon name="layers" /></span></div>
             <div className="kpi-caption">Lowest-selling product</div>
             <div className="kpi-product"><ProductLabel product={inventory?.worstSelling} /></div>
             <div className="kpi-footer"><span>{inventory?.worstSelling?.unitsSold ?? '—'}</span> units sold <span className="footer-note"><Icon name="layers" size={15} /> Lowest volume</span></div>
@@ -149,7 +146,6 @@ function App() {
             <div className="summary-heading">Inventory snapshot</div>
             <div className="summary-line"><span><Icon name="box" size={16} /> Products tracked</span><strong>{products.length}</strong></div>
             <div className="summary-line"><span><Icon name="layers" size={16} /> Units in stock</span><strong>{products.reduce((sum, product) => sum + product.totalQuantity, 0)}</strong></div>
-            <div className="summary-line"><span><Icon name="code" size={16} /> Hash table capacity</span><strong>{inventory?.capacity ?? '—'} buckets</strong></div>
           </article>
         </section>
 
@@ -166,7 +162,7 @@ function App() {
           </form>
 
           <form className="action-card" onSubmit={(event) => submitAction(event, 'sell', saleForm, () => setSaleForm({ id: '', location: '', qty: '' }))}>
-            <div className="card-title-row"><span className="form-icon sale-icon"><Icon name="cart" /></span><div><h2>Record a sale</h2><p>Deduct stock and update both sales heaps.</p></div></div>
+            <div className="card-title-row"><span className="form-icon sale-icon"><Icon name="cart" /></span><div><h2>Record a sale</h2><p>Deduct stock from a selected location.</p></div></div>
             <div className="form-fields sale-fields">
               <label>Product ID<input required type="number" min="1" value={saleForm.id} onChange={(event) => setSaleForm({ ...saleForm, id: event.target.value })} placeholder="e.g. 101" /></label>
               <label>Location<input required value={saleForm.location} onChange={(event) => setSaleForm({ ...saleForm, location: event.target.value })} placeholder="e.g. Warehouse-A" /></label>
@@ -177,10 +173,10 @@ function App() {
         </section>
 
         <section className="panel inventory-panel" id="inventory">
-          <div className="panel-heading"><div><div className="eyebrow">LINKED LIST VIEW</div><h2>Product availability by location</h2><p>Each product's singly linked list, in insertion order.</p></div><span className="count-pill">{products.length} PRODUCTS</span></div>
+          <div className="panel-heading"><div><h2>Product availability by location</h2></div><span className="count-pill">{products.length} PRODUCTS</span></div>
           <div className="table-scroll">
             <table>
-              <thead><tr><th>PRODUCT</th><th>PRODUCT ID</th><th>LOCATIONS · SINGLY LINKED LIST</th><th>UNITS SOLD</th><th>TOTAL STOCK</th></tr></thead>
+              <thead><tr><th>PRODUCT</th><th>PRODUCT ID</th><th>LOCATIONS</th><th>UNITS SOLD</th><th>TOTAL STOCK</th></tr></thead>
               <tbody>
                 {products.map((product) => (
                   <tr key={product.productId}>
@@ -213,7 +209,7 @@ function App() {
           <div className="bucket-legend"><span><i className="legend-dot filled" /> Occupied bucket</span><span><i className="legend-dot collision" /> Collision / linearly probed</span><span>Open addressing · Linear probing · Load factor threshold 0.75</span></div>
         </section>
 
-        <footer className="page-footer"><span>STOCKROOM <b>·</b> MCAL11 ADVANCED DATA STRUCTURES</span><span>Built with custom hash table, singly linked list &amp; binary heaps</span></footer>
+        <footer className="page-footer"><span>STOCKROOM</span><span>Built with custom hash table, singly linked list &amp; binary heaps</span></footer>
       </main>
     </div>
   )
