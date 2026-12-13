@@ -33,7 +33,7 @@ public final class Main {
         addSeedProduct(427, "Webcam HD", "Warehouse-A", 9, 2);
         maxHeap.rebuild(inventory.products());
         minHeap.rebuild(inventory.products());
-        latestLog = "Seed complete: H(101) = 2 placed in bucket 2; H(112) = 2 collided at bucket 2 and linearly probed to bucket 3. Max-Heap and Min-Heap built with reheapDown.";
+        latestLog = "Inventory ready with sample products.";
     }
 
     private static void addSeedProduct(int id, String name, String location, int quantity, int unitsSold) {
@@ -78,25 +78,17 @@ public final class Main {
         int quantity = positiveInt(params.require("qty"), "qty");
         synchronized (LOCK) {
             Product product = inventory.get(id);
-            String hashOperation;
             if (product == null) {
                 product = new Product(id, name);
-                String listOperation = product.addStock(location, quantity);
-                CustomHashTable.InsertResult result = inventory.insert(product);
-                hashOperation = "H(" + id + ") = " + result.homeIndex + "; placed in bucket "
-                        + result.bucketIndex + (result.collision ? " after linear probing" : " without collision");
-                if (result.rehashed) {
-                    hashOperation += "; rehashed from " + result.previousCapacity + " to " + result.capacity
-                            + " buckets";
-                }
+                product.addStock(location, quantity);
+                inventory.insert(product);
                 rebuildHeaps();
-                latestLog = "Add product: " + hashOperation + ". Singly linked list: " + listOperation
-                        + ". Max-Heap and Min-Heap rebuilt with reheapDown.";
+                latestLog = "Added " + quantity + (quantity == 1 ? " unit" : " units") + " of " + name
+                        + " at " + location + ".";
             } else {
-                String listOperation = product.addStock(location, quantity);
-                latestLog = "Restock product " + id + ": existing entry found by H(" + id + ") = "
-                        + CustomHashTable.hash(id, inventory.getCapacity()) + " with linear probing as needed. "
-                        + "Singly linked list: " + listOperation + ".";
+                product.addStock(location, quantity);
+                latestLog = "Restocked " + product.getName() + " with " + quantity
+                        + (quantity == 1 ? " unit" : " units") + " at " + location + ".";
             }
             sendJson(exchange, 200, stateJson());
         }
@@ -111,14 +103,11 @@ public final class Main {
             if (product == null) {
                 throw new IllegalArgumentException("No product exists with ID " + id + ".");
             }
-            int previousSold = product.getUnitsSold();
             product.sellFrom(location, quantity);
             rebuildHeaps();
-            latestLog = "Sale recorded: H(" + id + ") = " + CustomHashTable.hash(id, inventory.getCapacity())
-                    + "; linked-list node " + location + " decremented by " + quantity + " ("
-                    + product.getTotalQuantity() + " units remain across locations); unitsSold "
-                    + previousSold + " -> " + product.getUnitsSold()
-                    + ". Max-Heap and Min-Heap rebuilt with reheapDown.";
+            latestLog = "Sale recorded for " + product.getName() + ": " + quantity
+                    + (quantity == 1 ? " unit sold" : " units sold") + " at " + location + "; "
+                    + product.getTotalQuantity() + " units remain across all locations.";
             sendJson(exchange, 200, stateJson());
         }
     }
