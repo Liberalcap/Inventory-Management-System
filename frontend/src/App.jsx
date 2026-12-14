@@ -206,10 +206,10 @@ function App() {
             ))}
             {!bucketEntries.length && Array.from({ length: 11 }, (_, index) => <div className="bucket-card" key={index}><div className="bucket-title">Bucket [{index}]</div><div className="bucket-empty">∅</div><div className="bucket-hash muted-hash">Empty slot</div></div>)}
           </div>
-          <div className="bucket-legend"><span><i className="legend-dot filled" /> Occupied bucket</span><span><i className="legend-dot collision" /> Collision / linearly probed</span><span>Open addressing · Linear probing · Load factor threshold 0.75</span></div>
+          <div className="bucket-legend"><span><i className="legend-dot filled" /> Occupied bucket</span><span><i className="legend-dot collision" /> Collision / linearly probed</span></div>
         </section>
 
-        <footer className="page-footer"><span>STOCKROOM</span><span>Built with custom hash table, singly linked list &amp; binary heaps</span></footer>
+        <footer className="page-footer"><span>STOCKROOM</span></footer>
       </main>
     </div>
   )
